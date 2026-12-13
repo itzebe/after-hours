@@ -112,7 +112,7 @@ async function computeMarket(): Promise<MarketResponse> {
 }
 
 export function buildMarket(): Promise<MarketResponse> {
-  return memo("market:v1", 45_000, computeMarket);
+  return memo("market:v1", 30_000, computeMarket);
 }
 
 export function snapshotMarket(): MarketResponse {
@@ -161,9 +161,10 @@ async function computeStockDetail(ticker: string, days: number): Promise<StockDe
     chart,
     chartDays,
     chartSource: tokenPrices.length ? (closes.length ? "live" : "snapshot") : "snapshot",
+    asOf: market.asOf,
   };
 }
 
 export function buildStockDetail(ticker: string, days = 90): Promise<StockDetail | null> {
-  return memo(`detail:${ticker.toUpperCase()}:${days}`, 60_000, () => computeStockDetail(ticker, days));
+  return memo(`detail:${ticker.toUpperCase()}:${days}`, 30_000, () => computeStockDetail(ticker, days));
 }

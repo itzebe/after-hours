@@ -23,7 +23,7 @@ export function StockDetailClient({ detail }: { detail: StockDetail }) {
   const totalVolume = detail.venues.reduce((n, x) => n + x.volume, 0);
   const maxLiquidity = Math.max(...detail.venues.map((x) => x.liquidity), 0);
   const selectedVenue = detail.venues.find((x) => x.venueKey === selected) ?? best ?? detail.venues[0];
-  const updatedAt = detail.chart.length ? detail.chart[detail.chart.length - 1].t : null;
+  const updatedAt = detail.asOf ? new Date(detail.asOf).getTime() : null;
 
   const select = (key: VenueKey) => {
     setSelected(key);

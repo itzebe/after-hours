@@ -59,13 +59,13 @@ export interface SimplePrice {
 export async function getSimplePrices(ids: string[]): Promise<Record<string, SimplePrice>> {
   const unique = [...new Set(ids.filter(Boolean))];
   if (!unique.length) return {};
-  return memo(`simple:${unique.sort().join(",")}`, 45_000, async () => {
+  return memo(`simple:${unique.sort().join(",")}`, 30_000, async () => {
     const out: Record<string, SimplePrice> = {};
     for (let i = 0; i < unique.length; i += 200) {
       const chunk = unique.slice(i, i + 200);
       const data = await cgFetch<Record<string, SimplePrice>>(
         `/simple/price?ids=${encodeURIComponent(chunk.join(","))}&vs_currencies=usd&include_24hr_vol=true&include_market_cap=true&include_24hr_change=true`,
-        45
+        30
       );
       Object.assign(out, data);
     }

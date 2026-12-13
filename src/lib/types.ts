@@ -94,6 +94,7 @@ export interface StockDetail extends CompanyView {
   chart: ChartPoint[];
   chartDays: number;
   chartSource: "live" | "snapshot";
+  asOf: string;
 }
 
 export interface QuoteResult {

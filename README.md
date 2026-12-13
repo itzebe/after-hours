@@ -137,6 +137,7 @@ No keys are committed. [`.env.example`](.env.example) contains empty placeholder
 
 ## Honest limits
 
+- Token prices come from CoinGecko and the page auto-refreshes every 30s. The "real price" is the most recent US session price while the market is closed; the token premium is measured against it.
 - The optional WalletConnect integration adds a larger transitive audit surface (see [SECURITY.md](SECURITY.md)); the injected-only build does not use it.
 
 - **Tokenized stocks are not shares.** They may not be redeemable for the underlying asset, may be restricted in some jurisdictions, and can trade at a premium or discount. Nothing in the app is investment advice.

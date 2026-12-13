@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { LiveRefresh } from "@/components/LiveRefresh";
 import { StockDetailClient } from "@/components/StockDetailClient";
 import { buildStockDetail } from "@/lib/market";
 import { getCompany } from "@/lib/universe";
@@ -25,5 +26,10 @@ export default async function StockPage({ params }: { params: Promise<{ ticker: 
     detail = null;
   }
   if (!detail) notFound();
-  return <StockDetailClient detail={detail} />;
+  return (
+    <>
+      <LiveRefresh />
+      <StockDetailClient detail={detail} />
+    </>
+  );
 }

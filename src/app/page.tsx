@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LiveRefresh } from "@/components/LiveRefresh";
 import { Search } from "@/components/Search";
 import { StockCard } from "@/components/StockCard";
 import { StockTable } from "@/components/StockTable";
@@ -107,6 +108,7 @@ export default async function HomePage() {
               </div>
             </div>
             <p className="hero-asof mono">Updated {timeAgo(new Date(market.asOf).getTime())} · US market {companies[0]?.reference.isOpen ? "open" : "closed"}</p>
+            <LiveRefresh />
           </aside>
         </div>
       </section>
