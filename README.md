@@ -3,7 +3,12 @@
 **Tokenized stocks on Solana, open 24/7.** Compare every venue, see the real premium, buy the fairest slice.
 
 **Live demo:** https://after-hours-ten-zeta.vercel.app  
+**GitHub:** https://github.com/itzebe/after-hours  
 **Demo video:** add the 3-minute Loom/YouTube link here before submitting (see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md))
+
+[![CI](https://github.com/itzebe/after-hours/actions/workflows/ci.yml/badge.svg)](https://github.com/itzebe/after-hours/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live](https://img.shields.io/badge/live-after--hours--ten--zeta.vercel.app-2f6f4e)](https://after-hours-ten-zeta.vercel.app)
 
 ![After Hours home](docs/screenshots/desktop-home.png)
 
@@ -79,7 +84,7 @@ Stack: Next.js 16 App Router, React 19, TypeScript, `@solana/web3.js`, Jupiter, 
 ## Run it locally
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/itzebe/after-hours.git
 cd after-hours
 npm install
 cp .env.example .env.local
@@ -116,6 +121,7 @@ npm run lint
 | `COINGECKO_API_PLAN` | No | `demo` (default) or `pro` for an Analyst/Pro key. |
 | `NEXT_PUBLIC_SOLANA_RPC_URL` | No | Solana RPC. Defaults to `https://api.mainnet-beta.solana.com`. |
 | `SOLANA_RPC_URL` | No | Server-side RPC override (takes precedence over the public variable). |
+| `NEXT_PUBLIC_SITE_URL` | No | Canonical URL for metadata, sitemap and robots. Defaults to the live deployment. |
 
 No keys are committed. [`.env.example`](.env.example) contains empty placeholders only.
 
@@ -146,6 +152,13 @@ The judges' lens is whether someone new to crypto can use it without help. After
 ## Demo
 
 See [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for a 3-minute shot list and narration. The demo video link goes at the top of this README and in the Superteam submission.
+
+## For LLMs
+
+- [`llms.txt`](llms.txt) — a short, curated index of the product, data sources and key pages.
+- [`llms-full.txt`](public/llms-full.txt) — the README and submission notes in one file.
+- [`AGENTS.md`](AGENTS.md) — build, test and data conventions for coding agents.
+- Live copies: [llms.txt](https://after-hours-ten-zeta.vercel.app/llms.txt) and [llms-full.txt](https://after-hours-ten-zeta.vercel.app/llms-full.txt).
 
 ## Data attribution
 

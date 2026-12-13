@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use After Hours in research, a demo or a write-up, please cite it as below."
+title: "After Hours"
+abstract: "A consumer app that compares tokenized stocks across Solana venues using live CoinGecko data and executes USDC swaps through Jupiter."
+type: software
+authors:
+  - name: "After Hours"
+repository-code: "https://github.com/itzebe/after-hours"
+url: "https://after-hours-ten-zeta.vercel.app"
+license: MIT
+keywords:
+  - solana
+  - coingecko
+  - tokenized-stocks
+  - rwa
+  - defi
+  - nextjs

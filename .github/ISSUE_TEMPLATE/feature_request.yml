@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a company, venue, data point or flow.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep it specific. The venue list is curated in `src/data/universe.json`; a new venue needs a CoinGecko ID and a Solana mint.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: I cannot see whether a token is thin before I buy.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you build?
+      placeholder: Add a depth warning when Jupiter liquidity is below $25,000.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data or API needed
+      placeholder: CoinGecko endpoint, Solana mint, issuer docs.

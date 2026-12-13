@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+
+## After Hours project
+
+- Stack: Next.js 16 App Router, React 19, TypeScript, `@solana/web3.js`.
+- Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run smoke` (needs the production server on :3000), `npm run llms` (regenerate the crawlable files).
+- Data: CoinGecko `/simple/price`, `/coins/{id}/market_chart`, `/exchange_rates`; Yahoo reference; Jupiter quote/swap; Solana RPC.
+- The universe is curated in `src/data/universe.json`; add a company/venue there, then run the build and smoke.
+- Do not commit `.env.local` or API keys. `COINGECKO_API_KEY` is optional.
+- The live URL lives in `src/lib/site.ts`; override with `NEXT_PUBLIC_SITE_URL`.
+- Keep `llms.txt` and `public/llms.txt` in sync by running `npm run llms`.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/itzebe/after-hours/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: Live app
+    url: https://after-hours-ten-zeta.vercel.app
+    about: Try the deployed app before filing a bug.

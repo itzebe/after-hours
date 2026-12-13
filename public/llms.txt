@@ -1,0 +1,39 @@
+# After Hours
+
+> Tokenized stocks on Solana, open 24/7. After Hours compares every tokenized version of a stock across 35 Solana venues, shows the premium against the last US close, and lets anyone buy the fairest liquid one with USDC.
+
+After Hours is a consumer web app built for the CoinGecko x Superteam Long Tail hackathon. It answers one question in plain language: which version of this stock is the fairest liquid one right now? It then executes the swap through Jupiter with the user's own Solana wallet.
+
+## Key pages
+
+- [Home](https://after-hours-ten-zeta.vercel.app/): the live market, 19 companies and 35 venues.
+- [How it works](https://after-hours-ten-zeta.vercel.app/how-it-works): data sources, Solana usage, limits and FAQ.
+- [Nvidia example](https://after-hours-ten-zeta.vercel.app/stock/NVDA): chart, venue comparison, premium and buy panel.
+- [Portfolio](https://after-hours-ten-zeta.vercel.app/portfolio): connect a Solana wallet to value SPL holdings.
+
+## Data
+
+- CoinGecko `/simple/price`: live token price, 24h volume, market cap and 24h change.
+- CoinGecko `/coins/{id}/market_chart`: 90 days of daily price history.
+- CoinGecko `/exchange_rates`: USD cross-rates for 16 display currencies.
+- Yahoo Finance public chart: reference quote for the last US close.
+- Jupiter: USDC to token routes and swap transactions.
+- Solana RPC: SPL token balances for the portfolio.
+
+## Source
+
+- [GitHub repository](https://github.com/itzebe/after-hours)
+- [README](https://github.com/itzebe/after-hours#readme)
+- [Demo script](https://github.com/itzebe/after-hours/blob/main/DEMO_SCRIPT.md)
+- [Full LLM context](https://after-hours-ten-zeta.vercel.app/llms-full.txt)
+
+## Notes
+
+- The venue list is curated (19 companies, 35 SPL tokens). Prices are live; snapshots are labeled.
+- Tokenized stocks are not shares, may not be redeemable, and may be restricted. Nothing here is investment advice.
+- No custody: the user signs every swap in their own wallet.
+
+## Optional
+
+- [Submission checklist](https://github.com/itzebe/after-hours/blob/main/SUBMISSION.md)
+- [License](https://github.com/itzebe/after-hours/blob/main/LICENSE)

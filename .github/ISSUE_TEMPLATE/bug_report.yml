@@ -1,0 +1,42 @@
+name: Bug report
+description: Something is broken or unclear.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not include seed phrases, private keys or API keys.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect?
+      placeholder: The quote panel stayed on "Quoting..." for two minutes.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page or URL
+      placeholder: https://after-hours-ten-zeta.vercel.app/stock/NVDA
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See ...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and wallet
+      placeholder: Chrome 140, Phantom 25.0
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I have not included a seed phrase, private key or API key.
+          required: true

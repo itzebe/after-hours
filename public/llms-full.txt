@@ -1,0 +1,371 @@
+# After Hours — full context
+
+Live: https://after-hours-ten-zeta.vercel.app
+GitHub: https://github.com/itzebe/after-hours
+
+
+
+---
+
+# README.md
+
+# After Hours
+
+**Tokenized stocks on Solana, open 24/7.** Compare every venue, see the real premium, buy the fairest slice.
+
+**Live demo:** https://after-hours-ten-zeta.vercel.app  
+**GitHub:** https://github.com/itzebe/after-hours  
+**Demo video:** add the 3-minute Loom/YouTube link here before submitting (see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md))
+
+[![CI](https://github.com/itzebe/after-hours/actions/workflows/ci.yml/badge.svg)](https://github.com/itzebe/after-hours/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live](https://img.shields.io/badge/live-after--hours--ten--zeta.vercel.app-2f6f4e)](https://after-hours-ten-zeta.vercel.app)
+
+![After Hours home](docs/screenshots/desktop-home.png)
+
+## The problem
+
+The same company now trades as many tokens. Apple can be an xStock, a Backpack Security, an Ondo token, or a bStock. They all track the same share, but they do not trade at the same price. When the US market is closed, when a venue is thin, or when demand spikes, the gap is real money. Most interfaces show one token and one price. After Hours shows the whole market.
+
+## What it does
+
+- **19 companies, 35 Solana venues, one comparison.** Every venue is priced from CoinGecko and measured against the last US close. If CoinGecko or Yahoo is unavailable, the app falls back to the last snapshot and labels it.
+- **A clear answer, not a dashboard.** Each token gets a plain-language stamp: Fair, A little high, High, Very high, or Thin market. Private companies are marked Private, with no invented reference price.
+- **Depth before price.** A cheap token in a thin market is not a bargain. The app checks Jupiter's live liquidity and only calls a venue "best" when it has at least $25,000 of on-chain depth.
+- **Buy the fairest slice.** Enter a USD amount, get a live USDC → token quote from Jupiter, connect Phantom, Solflare or Backpack, and sign. The token lands in your wallet. After Hours never holds funds or keys.
+- **A portfolio that explains itself.** Connect a wallet to see every tokenized stock you hold, its value in your display currency, its premium, and which issuer and contract you actually hold. Read-only; no seed phrase.
+- **16 display currencies.** USD, EUR, GBP, NGN, PHP, INR, BRL, JPY, CAD, AUD, MYR, ZAR, KES, GHS, AED, SGD.
+
+## How CoinGecko API is used
+
+CoinGecko is the price layer, not a badge. These endpoints drive the product:
+
+| Endpoint | What it powers |
+| --- | --- |
+| `/simple/price` | Live token price, 24h volume, market cap and 24h change for every venue token. This is the input to every premium calculation. |
+| `/coins/{id}/market_chart` | 90 days of daily price history for the detail chart and the premium trend. |
+| `/exchange_rates` | USD cross-rates for the 16-currency display selector. |
+
+The venue list is curated in [`src/data/universe.json`](src/data/universe.json): 19 companies, 35 SPL tokens, each mapped to its CoinGecko ID. The app does not invent prices. When a live price is missing, the response marks the venue `priceSource: "snapshot"` and the market as `source: "mixed"` or `"snapshot"` rather than pretending it is live.
+
+**Hackathon key.** The public demo API works without a key. For the Analyst plan, set:
+
+```bash
+COINGECKO_API_KEY=CG-your-key
+COINGECKO_API_PLAN=pro
+```
+
+The client then uses `pro-api.coingecko.com` and the `x-cg-pro-api-key` header. No key is committed.
+
+## How Solana is used
+
+- **SPL tokens.** Every venue is a real SPL token on Solana mainnet. `src/data/universe.json` stores each mint, decimals and issuer.
+- **Wallet.** Phantom, Solflare and Backpack are detected in the browser. The app connects through the wallet's own provider and never asks for a seed phrase.
+- **Payments.** The buy flow quotes USDC → token through Jupiter's aggregator (`/quote`), builds the swap (`/swap`), and asks the wallet to sign and send. The app confirms the signature on Solana mainnet and checks `confirmation.value.err` before showing success.
+- **On-chain reads.** The portfolio reads SPL token accounts for both the Token and Token-2022 programs, plus SOL and USDC balances, through a public RPC. No indexer, no account, no server-side key.
+- **No custom program.** After Hours is a comparison and execution layer over existing Solana tokens and Jupiter. That is deliberate: the interesting problem is the price gap, not another wrapper contract.
+
+## Architecture
+
+```text
+src/
+  app/
+    page.tsx                  home: hero, market cards, full table
+    stock/[ticker]/page.tsx   detail: chart, venue table, buy panel
+    portfolio/page.tsx        wallet holdings
+    how-it-works/page.tsx     the data, Solana, limits, FAQ
+    api/
+      market/route.ts         19 companies + 35 venues, cached 30s
+      stock/[ticker]/route.ts one company + 90-day chart
+      quote/route.ts          Jupiter USDC → token quote
+      swap/route.ts           Jupiter swap transaction
+      fx/route.ts             CoinGecko exchange rates
+      portfolio/route.ts      SPL balances + live prices
+      health/route.ts         universe counts and freshness
+  lib/
+    universe.ts  market.ts  coingecko.ts  yahoo.ts  jupiter.ts  solana.ts
+    premium.ts   money.ts   fx.ts         format.ts  venues.ts  types.ts
+  components/                 server and client UI
+  data/universe.json          curated 19 companies / 35 venues
+scripts/smoke.mjs             28 end-to-end checks
+```
+
+Stack: Next.js 16 App Router, React 19, TypeScript, `@solana/web3.js`, Jupiter, CoinGecko and Yahoo Finance. No database, no auth, no custody.
+
+## Run it locally
+
+```bash
+git clone https://github.com/itzebe/after-hours.git
+cd after-hours
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000.
+
+Production build:
+
+```bash
+npm run build
+npm start
+```
+
+With the server running, the end-to-end smoke test:
+
+```bash
+npm run smoke
+# 28 passed, 0 failed
+```
+
+Lint:
+
+```bash
+npm run lint
+```
+
+### Environment
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `COINGECKO_API_KEY` | No | Higher rate limits. The public demo API works without it. |
+| `COINGECKO_API_PLAN` | No | `demo` (default) or `pro` for an Analyst/Pro key. |
+| `NEXT_PUBLIC_SOLANA_RPC_URL` | No | Solana RPC. Defaults to `https://api.mainnet-beta.solana.com`. |
+| `SOLANA_RPC_URL` | No | Server-side RPC override (takes precedence over the public variable). |
+| `NEXT_PUBLIC_SITE_URL` | No | Canonical URL for metadata, sitemap and robots. Defaults to the live deployment. |
+
+No keys are committed. [`.env.example`](.env.example) contains empty placeholders only.
+
+## Screenshots
+
+| Desktop | Mobile |
+| --- | --- |
+| ![Home](docs/screenshots/desktop-home.png) | ![Mobile home](docs/screenshots/mobile-home.png) |
+| ![Market cards](docs/screenshots/desktop-cards.png) | ![Mobile cards](docs/screenshots/mobile-cards.png) |
+| ![Venue table](docs/screenshots/desktop-venues.png) | ![Mobile venues](docs/screenshots/mobile-venues.png) |
+| ![How it works](docs/screenshots/how-it-works.png) | ![Mobile how it works](docs/screenshots/mobile-how-it-works.png) |
+
+## Honest limits
+
+- **Tokenized stocks are not shares.** They may not be redeemable for the underlying asset, may be restricted in some jurisdictions, and can trade at a premium or discount. Nothing in the app is investment advice.
+- **Quotes are indicative.** The quote is live at the moment you ask; the swap uses the quote returned at click time and the wallet's slippage setting. A quote can expire.
+- **The venue list is curated.** 19 companies and 35 venues is the current universe, not every tokenized stock in existence. The JSON is the source of truth and is easy to extend.
+- **Public infrastructure.** The demo uses a public Solana RPC and Jupiter's lite API. For production, set your own RPC and a Jupiter key. CoinGecko's public demo API is rate-limited; the Analyst key raises it.
+- **Reference prices.** The "real market" reference is Yahoo Finance's public chart endpoint. If it is delayed or unavailable, the app labels the reference as a snapshot.
+- **No custody, no accounts, no server keys.** The app cannot move funds without the user's wallet signature.
+
+## Hackathon
+
+Built for **CoinGecko × Superteam — Long Tail: Consumer Apps with Coingecko Data** (Solana). This is a new project built during the hackathon window; there is no pre-existing product or separate feature to disclose. One track: **Consumer**.
+
+The judges' lens is whether someone new to crypto can use it without help. After Hours answers one question in plain language — "which version of this stock is the fairest liquid one right now?" — and then lets the user act on it.
+
+## Demo
+
+See [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for a 3-minute shot list and narration. The demo video link goes at the top of this README and in the Superteam submission.
+
+## For LLMs
+
+- [`llms.txt`](llms.txt) — a short, curated index of the product, data sources and key pages.
+- [`llms-full.txt`](public/llms-full.txt) — the README and submission notes in one file.
+- [`AGENTS.md`](AGENTS.md) — build, test and data conventions for coding agents.
+- Live copies: [llms.txt](https://after-hours-ten-zeta.vercel.app/llms.txt) and [llms-full.txt](https://after-hours-ten-zeta.vercel.app/llms-full.txt).
+
+## Data attribution
+
+Token prices, volumes, market caps and history by [CoinGecko](https://www.coingecko.com/en/api). Reference quotes by [Yahoo Finance](https://finance.yahoo.com). Routes and DEX depth by [Jupiter](https://jup.ag). Wallet balances via Solana RPC. Token contracts on [Solscan](https://solscan.io). Wallets: [Phantom](https://phantom.app), Solflare and Backpack.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
+
+
+---
+
+# DEMO_SCRIPT.md
+
+# After Hours — 3-minute demo script
+
+**Target:** 3:00. **Format:** screen recording with voiceover. **Canvas:** 1440×900, browser zoom 100%.
+
+## Before you record
+
+- Open https://after-hours-ten-zeta.vercel.app in Chrome.
+- Connect a wallet with a small USDC balance if you want to show a real signature. Phantom is the easiest. If you do not want to trade, the quote and the wallet picker still show the flow.
+- Close other tabs, notifications, and anything showing a key or seed phrase.
+- Do a full dry run: home → NVDA → change venue → quote → wallet panel → portfolio → how it works.
+- The numbers move. Do not read exact prices; say "about" and point at the premium.
+
+## Shot list
+
+### 0:00–0:15 — Hook
+
+**On screen:** the home hero.
+
+**Say:** "Wall Street closes at 4pm. But the same stock now trades 24/7 on Solana — as an xStock, a Backpack Security, an Ondo token. They all track the same share, and they do not trade at the same price. This is After Hours."
+
+### 0:15–0:40 — The whole market
+
+**Do:** scroll to the market cards, then the full table.
+
+**Say:** "Nineteen companies, thirty-five Solana venues, priced live from CoinGecko and measured against the last US close. Today the same Meta exposure is cheaper on Backpack than on xStocks. The app finds the fairest liquid version before you sign."
+
+**Point at:** the "Today's spread" card and the "PRIVATE" stamps on SpaceX, Anthropic and Anduril.
+
+### 0:40–1:25 — One stock, every venue
+
+**Do:** click Nvidia, then the xStocks and Backpack rows in the venue table.
+
+**Say:** "This is Nvidia. Three tokens, three prices, one real market. The chart shows the token price against the last close; the gap is the premium. xStocks has more depth, Backpack is a little cheaper, Ondo is a little higher. Select a venue and the buy panel follows."
+
+**Point at:** the premium stamp, the 30-day chart, the DEX depth column, and the "BEST" tag.
+
+### 1:25–2:10 — Buy the fairest slice
+
+**Do:** in the buy panel, enter $50. Wait for the quote. If you have a wallet, connect it and sign the swap. If not, open the wallet picker and show the install link.
+
+**Say:** "Fifty dollars of USDC. Jupiter returns a live route, the effective price and the price impact. The wallet signs; After Hours never holds the funds. The token lands in your wallet, and you can sell it the same way."
+
+**Point at:** the route, the effective premium, and the "Connect wallet" panel.
+
+### 2:10–2:40 — The portfolio
+
+**Do:** open Portfolio, connect the wallet, and show the holdings table.
+
+**Say:** "Connect a wallet and the portfolio values every tokenized stock you hold in your display currency, shows its premium, and tells you which issuer and contract you actually hold. Read-only. No seed phrase."
+
+### 2:40–3:00 — Close
+
+**Do:** open How it works and scroll to the CoinGecko and Solana sections.
+
+**Say:** "CoinGecko supplies the prices, the history and the currency rates. Solana supplies the tokens, the wallet and the settlement. After Hours is the comparison layer that turns that into one clear answer. Wall Street closes. You don't."
+
+## Upload
+
+- Loom or YouTube, unlisted is fine, viewable by anyone with the link.
+- Add the link to the top of `README.md` and to the Superteam submission.
+- Keep it under 3:00. The judges watch a lot of these; the first 15 seconds matter most.
+
+## If something breaks
+
+- If a quote does not arrive, say "the quote is live; the route will appear here" and move to the portfolio. Do not wait on camera.
+- If the wallet will not connect, show the picker and explain that the app never asks for a seed phrase. The quote is still the proof of the flow.
+- If CoinGecko rate-limits the public demo, the app falls back to the labeled snapshot. Say so; it is honest and it still demonstrates the product.
+
+
+---
+
+# SUBMISSION.md
+
+# Submission checklist
+
+**Hackathon:** CoinGecko × Superteam — Long Tail: Consumer Apps with Coingecko Data  
+**Track:** Consumer  
+**Deadline:** 2026-12-15 23:59:59 UTC  
+**Winners announced:** 2026-12-22
+
+## What is already done
+
+- [x] Working app, end to end: browse → compare → quote → wallet → swap → portfolio.
+- [x] Live production deployment: https://after-hours-ten-zeta.vercel.app
+- [x] Public GitHub repo: https://github.com/itzebe/after-hours
+- [x] Standard repo: README, LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, CHANGELOG, CITATION, CI, issue/PR templates, dependabot, `llms.txt`, `llms-full.txt`, robots, sitemap, web manifest.
+- [x] 19 companies, 35 Solana venues, 16 display currencies.
+- [x] CoinGecko prices, 90-day charts and FX rates drive the product.
+- [x] Solana SPL tokens, Phantom/Solflare/Backpack, USDC, Jupiter quotes and swaps.
+- [x] README with setup, `.env.example`, “How CoinGecko API is used”, “How Solana is used”, screenshots and honest limits.
+- [x] 28/28 end-to-end smoke checks (`npm run smoke`).
+- [x] Production build passes (`npm run build`).
+- [x] Visual QA at 320, 390, 768 and 1440 px; no horizontal page overflow.
+- [x] No API keys committed; `.env.example` has empty placeholders only.
+
+## What is left
+
+- [ ] Record the **3-minute demo video** using [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
+- [ ] Add the video link to the top of `README.md`.
+- [ ] Submit on Superteam Earn before **2026-12-15 23:59:59 UTC**.
+- [ ] Optional: add the CoinGecko Analyst key to Vercel for higher rate limits.
+
+## 1. GitHub repo (done)
+
+Public repo: https://github.com/itzebe/after-hours
+
+The local repo is committed and pushed on `main`. For future changes:
+
+```bash
+cd /workspace/project/after-hours
+git push
+```
+
+The repo includes the README, `.env.example`, screenshots, the smoke test and the LLM files (`llms.txt`, `llms-full.txt`).
+
+## 2. Record the demo video
+
+Follow [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md). The short version:
+
+1. Open https://after-hours-ten-zeta.vercel.app at 1440×900.
+2. Record: home → Nvidia → switch venue → $50 quote → wallet panel → portfolio → how it works.
+3. Keep it under 3:00. Loom or YouTube, viewable by anyone with the link.
+4. Add the link to the top of `README.md` and to the Superteam submission.
+
+If you want to show a real swap, use a wallet with a small USDC balance. If not, the live Jupiter quote and the wallet picker still prove the flow; say so honestly in the video.
+
+## 3. Submit on Superteam Earn
+
+Use these fields:
+
+- **Title:** After Hours — Tokenized stocks on Solana, open 24/7
+- **Track:** Long Tail: Consumer Apps with Coingecko Data
+- **Live app:** https://after-hours-ten-zeta.vercel.app
+- **GitHub:** `https://github.com/itzebe/after-hours`
+- **Demo video:** the Loom/YouTube link
+- **Description:** “After Hours compares every tokenized version of a stock across 35 Solana venues, shows the real premium against the last US close, and lets anyone buy the fairest liquid one with USDC. 19 companies, 16 currencies, live CoinGecko data, Jupiter execution, self-custody.”
+
+The submission is one project in one track (Consumer). Do not enter the same project in another track.
+
+## 4. Deploy / redeploy
+
+The app is live at https://after-hours-ten-zeta.vercel.app. The Vercel project is `jonathanebi05-4251/after-hours`.
+
+To redeploy from this directory:
+
+```bash
+npx vercel --prod --token "$VERCEL_TOKEN"
+```
+
+To connect the GitHub repo for automatic deploys:
+
+1. Vercel dashboard → **Add New** → **Project** → import `after-hours`.
+2. Framework preset: Next.js (auto-detected).
+3. Build command: `next build`; output: default.
+4. Add environment variables if you have them:
+   - `COINGECKO_API_KEY` = your Analyst key (optional; the public demo works without it)
+   - `COINGECKO_API_PLAN` = `pro` for an Analyst/Pro key, `demo` otherwise
+   - `NEXT_PUBLIC_SOLANA_RPC_URL` = your RPC (optional)
+5. Deploy.
+
+Do not put a key in the repo. Vercel environment variables are the right place.
+
+## 5. Final checks
+
+Run these before submitting:
+
+```bash
+npm run build
+npm run lint
+npm run smoke          # with the server running
+git status             # no .env.local, no node_modules, no .next
+```
+
+- [ ] README video link replaced (no “add the link here” text).
+- [ ] Live URL loads on desktop and mobile.
+- [x] GitHub repo is public.
+- [ ] Screenshots render in the README.
+- [ ] One track only.
+- [ ] No fabricated data, no fake users, no invented metrics.
+
+## Notes for the judges
+
+- **CoinGecko is core:** `/simple/price` feeds every premium, `/coins/{id}/market_chart` feeds the chart, `/exchange_rates` feeds the 16-currency selector.
+- **Solana is core:** every venue is a real SPL token; the portfolio reads token accounts; the buy flow quotes and swaps through Jupiter and asks the wallet to sign.
+- **The app is honest:** private companies are marked Private, thin venues are marked Thin market, snapshots are labeled, and the app never claims a tokenized stock is a share.
