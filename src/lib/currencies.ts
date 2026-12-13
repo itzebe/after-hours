@@ -1,0 +1,18 @@
+export const SUPPORTED_CURRENCIES: Array<{ code: string; label: string; symbol: string }> = [
+  { code: "USD", label: "US Dollar", symbol: "$" },
+  { code: "EUR", label: "Euro", symbol: "€" },
+  { code: "GBP", label: "British Pound", symbol: "£" },
+  { code: "NGN", label: "Nigerian Naira", symbol: "₦" },
+  { code: "PHP", label: "Philippine Peso", symbol: "₱" },
+  { code: "INR", label: "Indian Rupee", symbol: "₹" },
+  { code: "BRL", label: "Brazilian Real", symbol: "R$" },
+  { code: "JPY", label: "Japanese Yen", symbol: "¥" },
+  { code: "CAD", label: "Canadian Dollar", symbol: "C$" },
+  { code: "AUD", label: "Australian Dollar", symbol: "A$" },
+  { code: "MYR", label: "Malaysian Ringgit", symbol: "RM" },
+  { code: "ZAR", label: "South African Rand", symbol: "R" },
+  { code: "KES", label: "Kenyan Shilling", symbol: "KSh" },
+  { code: "GHS", label: "Ghanaian Cedi", symbol: "₵" },
+  { code: "AED", label: "UAE Dirham", symbol: "د.إ" },
+  { code: "SGD", label: "Singapore Dollar", symbol: "S$" },
+];

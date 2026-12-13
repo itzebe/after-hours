@@ -1,0 +1,903 @@
+{
+  "generatedAt": "2026-12-13T17:24:19Z",
+  "attribution": "Token prices, volumes and market caps by CoinGecko. Solana mints and liquidity via Jupiter. Reference quotes via Yahoo Finance.",
+  "companies": [
+    {
+      "ticker": "NVDA",
+      "name": "Nvidia",
+      "yahoo": "NVDA",
+      "kind": "public",
+      "sector": "Semiconductors",
+      "blurb": "The chip company behind the AI boom.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "nvidia-xstock",
+          "symbol": "nvdax",
+          "name": "NVIDIA xStock",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
+          "price": 127.9,
+          "volume": 2705226,
+          "marketCap": 127796907,
+          "change24h": -0.19776,
+          "liquidity": 2475012.537383107,
+          "holders": 238793,
+          "jupPrice": 127.56036935076558
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "nvidia-backpack-securities",
+          "symbol": "nvda",
+          "name": "Nvidia (Backpack Securities)",
+          "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174828/large/NVDA.png?1785008323",
+          "price": 127.93,
+          "volume": 96900,
+          "marketCap": 2827430,
+          "change24h": -0.11818,
+          "liquidity": 770162.6766142048,
+          "holders": 21339,
+          "jupPrice": 127.57181473607665
+        },
+        {
+          "venue": "Ondo",
+          "venueKey": "ondo",
+          "cgId": "nvidia-ondo-tokenized-stock",
+          "symbol": "nvdaon",
+          "name": "NVIDIA (Ondo Tokenized Stock)",
+          "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+          "decimals": 9,
+          "image": "https://coin-images.coingecko.com/coins/images/68623/large/nvdaon_160x160.png?1756130268",
+          "price": 127.9,
+          "volume": 453702,
+          "marketCap": 32510902,
+          "change24h": -0.3502,
+          "liquidity": 2442.5435576672867,
+          "holders": 2503,
+          "jupPrice": 127.06728463556267
+        }
+      ],
+      "reference": {
+        "price": 127.53,
+        "previousClose": 138.81,
+        "currency": "USD",
+        "marketTime": 1797022800,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple",
+      "yahoo": "AAPL",
+      "kind": "public",
+      "sector": "Consumer tech",
+      "blurb": "The iPhone, the Mac, and the world's most valuable brand.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "apple-xstock",
+          "symbol": "aaplx",
+          "name": "Apple xStock",
+          "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55586/large/Ticker_AAPL__Company_Name_Apple_Inc.__size_200x200_2x.png?1746807196",
+          "price": 341.39,
+          "volume": 3433774,
+          "marketCap": 12259005,
+          "change24h": 0.09951,
+          "liquidity": 507137.1069002844,
+          "holders": 55062,
+          "jupPrice": 339.7305734753214
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "apple-backpack-securities",
+          "symbol": "aapl",
+          "name": "Apple (Backpack Securities)",
+          "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174768/large/apple-logo-black-background-jw0e3716wxz5qb3s.jpg?1784798206",
+          "price": 339.25,
+          "volume": 594.29,
+          "marketCap": 128685,
+          "change24h": -0.48994,
+          "liquidity": 332224.4568451134,
+          "holders": 1457,
+          "jupPrice": 339.9761106763358
+        }
+      ],
+      "reference": {
+        "price": 338.65,
+        "previousClose": 345.87,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "name": "Tesla",
+      "yahoo": "TSLA",
+      "kind": "public",
+      "sector": "Automotive",
+      "blurb": "Electric vehicles, energy storage, and autonomy bets.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "tesla-xstock",
+          "symbol": "tslax",
+          "name": "Tesla xStock",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299",
+          "price": 352.08,
+          "volume": 2216523,
+          "marketCap": 57219983,
+          "change24h": 0.11228,
+          "liquidity": 1301665.9949388707,
+          "holders": 71671,
+          "jupPrice": 352.23334832614194
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "tesla-backpack-securities",
+          "symbol": "tsla",
+          "name": "Tesla (Backpack Securities)",
+          "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174829/large/TSLA.png?1785008430",
+          "price": 351.86,
+          "volume": 52530,
+          "marketCap": 1067886,
+          "change24h": 0.12818,
+          "liquidity": 405178.6203794584,
+          "holders": 1085,
+          "jupPrice": 351.50212941208054
+        }
+      ],
+      "reference": {
+        "price": 349.17,
+        "previousClose": 410.65,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "yahoo": "MSFT",
+      "kind": "public",
+      "sector": "Software",
+      "blurb": "Azure, Windows, Office, and a front-row seat in AI.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "microsoft-xstock",
+          "symbol": "msftx",
+          "name": "Microsoft xStock",
+          "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55630/large/Ticker_MSFT__Company_Name_Microsoft_Inc.__size_200x200_2x.png?1746862508",
+          "price": 441.53,
+          "volume": 152608,
+          "marketCap": 6781098,
+          "change24h": -0.09963,
+          "liquidity": 475403.1071971526,
+          "holders": 45853,
+          "jupPrice": 441.0848928104256
+        }
+      ],
+      "reference": {
+        "price": 439.91,
+        "previousClose": 450.0,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon",
+      "yahoo": "AMZN",
+      "kind": "public",
+      "sector": "E-commerce",
+      "blurb": "The everything store, plus AWS and advertising.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "amazon-xstock",
+          "symbol": "amznx",
+          "name": "Amazon xStock",
+          "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55590/large/Ticker_AMZN__Company_Name_Amazon.com_Inc.__size_200x200_2x.png?1746809003",
+          "price": 254.13,
+          "volume": 1667087,
+          "marketCap": 9802868,
+          "change24h": 0.10594,
+          "liquidity": 386274.19848911307,
+          "holders": 24291,
+          "jupPrice": 254.04700092105804
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "amazon-backpack-securities",
+          "symbol": "amzn",
+          "name": "Amazon (Backpack Securities)",
+          "mint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174773/large/AMZN.png?1784798800",
+          "price": 254.68,
+          "volume": 2651.04,
+          "marketCap": 304782,
+          "change24h": 0.19766,
+          "liquidity": 322446.9349029005,
+          "holders": 1321,
+          "jupPrice": 254.3492763613134
+        }
+      ],
+      "reference": {
+        "price": 252.39,
+        "previousClose": 254.52,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet",
+      "yahoo": "GOOGL",
+      "kind": "public",
+      "sector": "Internet",
+      "blurb": "Google Search, YouTube, Android, and Gemini.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "alphabet-xstock",
+          "symbol": "googlx",
+          "name": "Alphabet xStock",
+          "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55610/large/Ticker_GOOG__Company_Name_Alphabet_Inc.__size_200x200_2x.png?1746858803",
+          "price": 271.07,
+          "volume": 1264766,
+          "marketCap": 63639263,
+          "change24h": -0.19906,
+          "liquidity": 500269.0463411536,
+          "holders": 66663,
+          "jupPrice": 270.58731486865213
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "alphabet-backpack-securities",
+          "symbol": "googl",
+          "name": "Alphabet (Backpack Securities)",
+          "mint": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174832/large/GOOGL.png?1785008918",
+          "price": 271.37,
+          "volume": 12344.73,
+          "marketCap": 544130,
+          "change24h": -0.03031,
+          "liquidity": 351838.76555970113,
+          "holders": 329,
+          "jupPrice": 271.0149134167291
+        }
+      ],
+      "reference": {
+        "price": 268.85,
+        "previousClose": 285.39,
+        "currency": "USD",
+        "marketTime": 1797022800,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "yahoo": "META",
+      "kind": "public",
+      "sector": "Social",
+      "blurb": "Facebook, Instagram, WhatsApp, and the metaverse bet.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "meta-xstock",
+          "symbol": "metax",
+          "name": "Meta xStock",
+          "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55628/large/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png?1746862467",
+          "price": 691.55,
+          "volume": 954647,
+          "marketCap": 9469761,
+          "change24h": 0.05707,
+          "liquidity": 753574.2207505798,
+          "holders": 43496,
+          "jupPrice": 688.8294399500573
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "meta-platforms-backpack-securities",
+          "symbol": "meta",
+          "name": "Meta Platforms (Backpack Securities)",
+          "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174778/large/META.png?1784799722",
+          "price": 689.03,
+          "volume": 12007.21,
+          "marketCap": 783403,
+          "change24h": -0.05945,
+          "liquidity": 574425.0983863227,
+          "holders": 596,
+          "jupPrice": 688.8581872795838
+        }
+      ],
+      "reference": {
+        "price": 687.34,
+        "previousClose": 625.7,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "SPY",
+      "name": "S&P 500",
+      "yahoo": "SPY",
+      "kind": "public",
+      "sector": "Index ETF",
+      "blurb": "One token, the 500 largest US companies.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "sp500-xstock",
+          "symbol": "spyx",
+          "name": "SP500 xStock",
+          "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/66695/large/Ticker_SPX__Company_Name_SP500__size_200x200_2x.png?1750266819",
+          "price": 709.41,
+          "volume": 1135975,
+          "marketCap": 81581594,
+          "change24h": -0.03077,
+          "liquidity": 2691910.631542015,
+          "holders": 86750,
+          "jupPrice": 709.3655377846217
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "state-street-spdr-s-p-500-etf-trust-backpack-securities",
+          "symbol": "spy",
+          "name": "State Street SPDR S&P 500 ETF Trust (Backpack Securities)",
+          "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174865/large/SPY.png?1785235313",
+          "price": 710.14,
+          "volume": 7300.57,
+          "marketCap": 350083,
+          "change24h": 0.02267,
+          "liquidity": 130090.54754857367,
+          "holders": 1265,
+          "jupPrice": 711.3696157101347
+        },
+        {
+          "venue": "Ondo",
+          "venueKey": "ondo",
+          "cgId": "spdr-s-p-500-etf-ondo-tokenized-etf",
+          "symbol": "spyon",
+          "name": "SPDR S&P 500 ETF (Ondo Tokenized ETF)",
+          "mint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
+          "decimals": 9,
+          "image": "https://coin-images.coingecko.com/coins/images/68655/large/spyon_160x160.png?1756156354",
+          "price": 713.16,
+          "volume": 302842,
+          "marketCap": 53668287,
+          "change24h": -0.11627,
+          "liquidity": 579.5243138570033,
+          "holders": 2200,
+          "jupPrice": 708.4904441835309
+        }
+      ],
+      "reference": {
+        "price": 705.29,
+        "previousClose": 728.08,
+        "currency": "USD",
+        "marketTime": 1797022800,
+        "exchange": "NYSEArca"
+      }
+    },
+    {
+      "ticker": "QQQ",
+      "name": "Nasdaq 100",
+      "yahoo": "QQQ",
+      "kind": "public",
+      "sector": "Index ETF",
+      "blurb": "The 100 largest non-financial companies on Nasdaq.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "nasdaq-xstock",
+          "symbol": "qqqx",
+          "name": "Nasdaq xStock",
+          "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/66696/large/QQQx.png?1750266952",
+          "price": 644.29,
+          "volume": 261365,
+          "marketCap": 78839259,
+          "change24h": 0.10363,
+          "liquidity": 1508980.9036032266,
+          "holders": 45375,
+          "jupPrice": 643.8490071459371
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "invesco-qqq-trust-backpack-securities",
+          "symbol": "qqq",
+          "name": "Invesco QQQ Trust (Backpack Securities)",
+          "mint": "QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174866/large/QQQ.png?1785235379",
+          "price": 644.45,
+          "volume": 4096.17,
+          "marketCap": 697328,
+          "change24h": 0.27902,
+          "liquidity": 303957.9589048378,
+          "holders": 278,
+          "jupPrice": 643.0721692632858
+        }
+      ],
+      "reference": {
+        "price": 640.57,
+        "previousClose": 654.41,
+        "currency": "USD",
+        "marketTime": 1797022800,
+        "exchange": "NasdaqGM"
+      }
+    },
+    {
+      "ticker": "COIN",
+      "name": "Coinbase",
+      "yahoo": "COIN",
+      "kind": "public",
+      "sector": "Crypto",
+      "blurb": "The largest US-listed crypto exchange.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "coinbase-xstock",
+          "symbol": "coinx",
+          "name": "Coinbase xStock",
+          "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png?1746858187",
+          "price": 99.77,
+          "volume": 2584315,
+          "marketCap": 11084968,
+          "change24h": -0.24413,
+          "liquidity": 193118.26080619064,
+          "holders": 14990,
+          "jupPrice": 99.79232457520274
+        }
+      ],
+      "reference": {
+        "price": 97.53,
+        "previousClose": 91.32,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "MSTR",
+      "name": "Strategy",
+      "yahoo": "MSTR",
+      "kind": "public",
+      "sector": "Crypto treasury",
+      "blurb": "The software company that became a Bitcoin proxy.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "microstrategy-xstock",
+          "symbol": "mstrx",
+          "name": "MicroStrategy xStock",
+          "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55631/large/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png?1746862528",
+          "price": 62.23,
+          "volume": 403317,
+          "marketCap": 80023588,
+          "change24h": -0.65738,
+          "liquidity": 782285.2086326204,
+          "holders": 16721,
+          "jupPrice": 62.16733626963057
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "strategy-backpack-securities",
+          "symbol": "mstr",
+          "name": "Strategy (Backpack Securities)",
+          "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174826/large/MSTR.png?1785231700",
+          "price": 62.15,
+          "volume": 24234,
+          "marketCap": 455307,
+          "change24h": -0.6369,
+          "liquidity": 39042.28710629457,
+          "holders": 441,
+          "jupPrice": 62.27106072613131
+        }
+      ],
+      "reference": {
+        "price": 60.16,
+        "previousClose": 64.4,
+        "currency": "USD",
+        "marketTime": 1797022802,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "CRCL",
+      "name": "Circle",
+      "yahoo": "CRCL",
+      "kind": "public",
+      "sector": "Stablecoins",
+      "blurb": "The company behind USDC.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "circle-xstock",
+          "symbol": "crclx",
+          "name": "Circle xStock",
+          "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
+          "price": 45.44,
+          "volume": 1025381,
+          "marketCap": 101868156,
+          "change24h": -0.29535,
+          "liquidity": 1729909.158478337,
+          "holders": 25614,
+          "jupPrice": 45.49157785063346
+        }
+      ],
+      "reference": {
+        "price": 44.08,
+        "previousClose": 44.7,
+        "currency": "USD",
+        "marketTime": 1797022802,
+        "exchange": "NYSE"
+      }
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir",
+      "yahoo": "PLTR",
+      "kind": "public",
+      "sector": "Software",
+      "blurb": "Data platforms for governments and enterprises.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "palantir-xstock",
+          "symbol": "pltrx",
+          "name": "Palantir xStock",
+          "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55654/large/Ticker_PLTR__Company_Name_SP500__size_200x200_2x.png?1746864347",
+          "price": 180.28,
+          "volume": 92794,
+          "marketCap": 2866987,
+          "change24h": 0.15088,
+          "liquidity": 185278.92444342282,
+          "holders": 11685,
+          "jupPrice": 179.7821623444698
+        }
+      ],
+      "reference": {
+        "price": 179.83,
+        "previousClose": 177.92,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "AMD",
+      "name": "AMD",
+      "yahoo": "AMD",
+      "kind": "public",
+      "sector": "Semiconductors",
+      "blurb": "CPUs and GPUs for data centers and gamers.",
+      "venues": [
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "advanced-micro-devices-backpack-securities",
+          "symbol": "amd",
+          "name": "Advanced Micro Devices (Backpack Securities)",
+          "mint": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174772/large/amd.png?1784798714",
+          "price": 424.62,
+          "volume": 177220,
+          "marketCap": 555992,
+          "change24h": 0.3278,
+          "liquidity": 204696.72352564923,
+          "holders": 16013,
+          "jupPrice": 423.31210037966537
+        },
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "amd-xstock",
+          "symbol": "amdx",
+          "name": "AMD xStock",
+          "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/69642/large/Ticker_AMDx__Company_Name_AMD__size_200x200.png?1759233775",
+          "price": 424.08,
+          "volume": 82335,
+          "marketCap": 6235991,
+          "change24h": 0.04327,
+          "liquidity": 1270.1302161355184,
+          "holders": 3424,
+          "jupPrice": 423.49060901172805
+        }
+      ],
+      "reference": {
+        "price": 420.28,
+        "previousClose": 451.14,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "NFLX",
+      "name": "Netflix",
+      "yahoo": "NFLX",
+      "kind": "public",
+      "sector": "Streaming",
+      "blurb": "The streaming giant.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "netflix-xstock",
+          "symbol": "nflxx",
+          "name": "Netflix xStock",
+          "mint": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55632/large/Ticker_NFLX__Company_Name_Netflix_Inc.__size_200x200_2x.png?1746862692",
+          "price": 62.51,
+          "volume": 589.42,
+          "marketCap": 2180167,
+          "change24h": 0.29566,
+          "liquidity": 2627.9761703318964,
+          "holders": 3329,
+          "jupPrice": 61.40768315771153
+        }
+      ],
+      "reference": {
+        "price": 61.89,
+        "previousClose": 57.98,
+        "currency": "USD",
+        "marketTime": 1797022800,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "HOOD",
+      "name": "Robinhood",
+      "yahoo": "HOOD",
+      "kind": "public",
+      "sector": "Brokerage",
+      "blurb": "Commission-free investing, now with tokens.",
+      "venues": [
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "robinhood-xstock",
+          "symbol": "hoodx",
+          "name": "Robinhood xStock",
+          "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/55613/large/Ticker_HOOD__Company_Name_Robinhood__size_200x200_2x.png?1746858880",
+          "price": 68.38,
+          "volume": 1016176,
+          "marketCap": 7824875,
+          "change24h": -0.31271,
+          "liquidity": 154775.85833085215,
+          "holders": 14052,
+          "jupPrice": 69.48534523428171
+        },
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "robinhood-markets-backpack-securities",
+          "symbol": "hood",
+          "name": "Robinhood Markets (Backpack Securities)",
+          "mint": "HooDYv5RewLRiMLnEVq3VJqdqxhuE6c5eYvqejMC3e9A",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102174599/large/HOOD.png?1784184786",
+          "price": 68.29,
+          "volume": 10997.89,
+          "marketCap": 262790,
+          "change24h": -0.41185,
+          "liquidity": 8728.053029307017,
+          "holders": 678,
+          "jupPrice": 68.18644017416412
+        }
+      ],
+      "reference": {
+        "price": 67.13,
+        "previousClose": 69.06,
+        "currency": "USD",
+        "marketTime": 1797022801,
+        "exchange": "NasdaqGS"
+      }
+    },
+    {
+      "ticker": "SPCX",
+      "name": "SpaceX",
+      "yahoo": null,
+      "kind": "private",
+      "sector": "Space",
+      "blurb": "Private spaceflight and Starlink.",
+      "venues": [
+        {
+          "venue": "Backpack Securities",
+          "venueKey": "backpack",
+          "cgId": "spacex-backpack-securities",
+          "symbol": "spcx",
+          "name": "SpaceX (Backpack Securities)",
+          "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+          "decimals": 6,
+          "image": "https://coin-images.coingecko.com/coins/images/102173747/large/HbrI04tM_400x400.jpg?1781237061",
+          "price": 144.43,
+          "volume": 2616296,
+          "marketCap": 15274952,
+          "change24h": -0.12213,
+          "liquidity": 3498288.096813347,
+          "holders": 183952,
+          "jupPrice": 144.22210789968304
+        },
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "spacex-xstocks",
+          "symbol": "spcxx",
+          "name": "SpaceX xStock",
+          "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/102173688/large/SPCXx.png?1780961372",
+          "price": 144.45,
+          "volume": 1944545,
+          "marketCap": 85161234,
+          "change24h": -0.09316,
+          "liquidity": 2475071.1402563374,
+          "holders": 71054,
+          "jupPrice": 144.54647749471766
+        },
+        {
+          "venue": "PreStocks",
+          "venueKey": "prestocks",
+          "cgId": "spacex-prestocks-2",
+          "symbol": "spacex",
+          "name": "SpaceX PreStocks",
+          "mint": "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh",
+          "decimals": 9,
+          "image": "https://coin-images.coingecko.com/coins/images/69481/large/spacex.png?1758716531",
+          "price": 119.99,
+          "volume": 4825.04,
+          "marketCap": 879115,
+          "change24h": -0.22826,
+          "liquidity": 100898.21755994871,
+          "holders": 9297,
+          "jupPrice": 120.05525044770953
+        }
+      ]
+    },
+    {
+      "ticker": "ANTH",
+      "name": "Anthropic",
+      "yahoo": null,
+      "kind": "private",
+      "sector": "AI",
+      "blurb": "The company behind Claude.",
+      "venues": [
+        {
+          "venue": "PreStocks",
+          "venueKey": "prestocks",
+          "cgId": "anthropic-prestocks-2",
+          "symbol": "anthropic",
+          "name": "Anthropic PreStocks",
+          "mint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+          "decimals": 9,
+          "image": "https://coin-images.coingecko.com/coins/images/69479/large/anthropic.png?1758715980",
+          "price": 79.28,
+          "volume": 21713,
+          "marketCap": 3976314,
+          "change24h": -0.35613,
+          "liquidity": 788339.656168543,
+          "holders": 112320,
+          "jupPrice": 80.83952636005644
+        },
+        {
+          "venue": "xStocks",
+          "venueKey": "xstock",
+          "cgId": "anthropic-xstock",
+          "symbol": "antx",
+          "name": "Anthropic xStock",
+          "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+          "decimals": 8,
+          "image": "https://coin-images.coingecko.com/coins/images/102180104/large/ANTx.png?1793861573",
+          "price": 119.85,
+          "volume": 993499,
+          "marketCap": 26104709,
+          "change24h": -0.77727,
+          "liquidity": 87228.14069659516,
+          "holders": 2326,
+          "jupPrice": 120.18431242897945
+        }
+      ]
+    },
+    {
+      "ticker": "ANDURIL",
+      "name": "Anduril",
+      "yahoo": null,
+      "kind": "private",
+      "sector": "Defense",
+      "blurb": "Private defense technology.",
+      "venues": [
+        {
+          "venue": "PreStocks",
+          "venueKey": "prestocks",
+          "cgId": "anduril-prestocks-2",
+          "symbol": "anduril",
+          "name": "Anduril PreStocks",
+          "mint": "PresTj4Yc2bAR197Er7wz4UUKSfqt6FryBEdAriBoQB",
+          "decimals": 9,
+          "image": "https://coin-images.coingecko.com/coins/images/69478/large/anduril.png?1758715579",
+          "price": 132.89,
+          "volume": 4503.72,
+          "marketCap": 1469037,
+          "change24h": 1.92926,
+          "liquidity": 443306.05615347595,
+          "holders": 20937,
+          "jupPrice": 131.81658260476905
+        }
+      ]
+    }
+  ]
+}
