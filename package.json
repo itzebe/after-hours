@@ -32,7 +32,7 @@
     "llms": "node scripts/build-llms.mjs"
   },
   "dependencies": {
-    "@solana/web3.js": "^1.98.4",
+    "@solana/web3.js": "^3.2.1",
     "buffer": "^6.0.3",
     "next": "16.5.1",
     "react": "19.3.1",
