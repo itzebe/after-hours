@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
+  outputFileTracingIncludes: {
+    "/api/demo": ["./demo/after-hours-demo.mp4"],
+  },
   transpilePackages: ["@reown/appkit", "@reown/appkit-adapter-solana"],
   poweredByHeader: false,
   async headers() {
