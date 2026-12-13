@@ -29,6 +29,7 @@ After Hours is a consumer web app built for the CoinGecko x Superteam Long Tail 
 
 ## Notes
 
+- Wallets: injected Phantom/Solflare/Backpack plus WalletConnect QR/mobile via Reown AppKit.
 - The venue list is curated (19 companies, 35 SPL tokens). Prices are live; snapshots are labeled.
 - Tokenized stocks are not shares, may not be redeemable, and may be restricted. Nothing here is investment advice.
 - No custody: the user signs every swap in their own wallet.

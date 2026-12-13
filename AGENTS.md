@@ -25,4 +25,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - The universe is curated in `src/data/universe.json`; add a company/venue there, then run the build and smoke.
 - Do not commit `.env.local` or API keys. `COINGECKO_API_KEY` is optional.
 - The live URL lives in `src/lib/site.ts`; override with `NEXT_PUBLIC_SITE_URL`.
+- WalletConnect is optional: set `NEXT_PUBLIC_REOWN_PROJECT_ID`; injected Phantom/Solflare/Backpack work without it.
 - Keep `llms.txt` and `public/llms.txt` in sync by running `npm run llms`.

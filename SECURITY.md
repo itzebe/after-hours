@@ -29,7 +29,7 @@ This policy covers the After Hours application code in this repository. It does 
 
 ## Known dependency advisories
 
-`npm audit --omit=dev` reports four moderate advisories in `uuid` (<11.1.1), pulled in transitively by `@solana/web3.js`. After Hours does not call `uuid` v3/v5/v6 with a caller-provided buffer. The upstream fix requires a breaking major upgrade of `@solana/web3.js`; it is tracked rather than silently ignored.
+`npm audit --omit=dev` reports 19 advisories (7 moderate, 12 high) with the optional WalletConnect integration installed. The high findings are transitive through `@reown/appkit`'s Solana/SPL-token stack (`@solana/spl-token`, `bigint-buffer`) and AppKit packages; After Hours does not use SPL token instructions or x402 payments. `@x402` is pinned to 2.34.0 via `overrides` to remove its high findings. Upstream AppKit 2.0.0 has no fixed release for the remaining transitive paths. Removing the optional AppKit dependency returns the app to the injected-only build and the smaller audit surface; the core `@solana/web3.js`/`uuid` advisories remain and need a breaking major upgrade.
 
 ## Good-faith research
 

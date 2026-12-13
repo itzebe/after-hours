@@ -21,7 +21,7 @@ The same company now trades as many tokens. Apple can be an xStock, a Backpack S
 - **19 companies, 35 Solana venues, one comparison.** Every venue is priced from CoinGecko and measured against the last US close. If CoinGecko or Yahoo is unavailable, the app falls back to the last snapshot and labels it.
 - **A clear answer, not a dashboard.** Each token gets a plain-language stamp: Fair, A little high, High, Very high, or Thin market. Private companies are marked Private, with no invented reference price.
 - **Depth before price.** A cheap token in a thin market is not a bargain. The app checks Jupiter's live liquidity and only calls a venue "best" when it has at least $25,000 of on-chain depth.
-- **Buy the fairest slice.** Enter a USD amount, get a live USDC → token quote from Jupiter, connect Phantom, Solflare or Backpack, and sign. The token lands in your wallet. After Hours never holds funds or keys.
+- **Buy the fairest slice.** Enter a USD amount, get a live USDC → token quote from Jupiter, connect Phantom, Solflare or Backpack, or scan WalletConnect with a mobile wallet, and sign. The token lands in your wallet. After Hours never holds funds or keys.
 - **A portfolio that explains itself.** Connect a wallet to see every tokenized stock you hold, its value in your display currency, its premium, and which issuer and contract you actually hold. Read-only; no seed phrase.
 - **16 display currencies.** USD, EUR, GBP, NGN, PHP, INR, BRL, JPY, CAD, AUD, MYR, ZAR, KES, GHS, AED, SGD.
 
@@ -49,7 +49,7 @@ The client then uses `pro-api.coingecko.com` and the `x-cg-pro-api-key` header. 
 ## How Solana is used
 
 - **SPL tokens.** Every venue is a real SPL token on Solana mainnet. `src/data/universe.json` stores each mint, decimals and issuer.
-- **Wallet.** Phantom, Solflare and Backpack are detected in the browser. The app connects through the wallet's own provider and never asks for a seed phrase.
+- **Wallet.** Phantom, Solflare and Backpack are detected in the browser; WalletConnect adds a QR/mobile option through Reown AppKit. The app connects through the wallet's own provider and never asks for a seed phrase.
 - **Payments.** The buy flow quotes USDC → token through Jupiter's aggregator (`/quote`), builds the swap (`/swap`), and asks the wallet to sign and send. The app confirms the signature on Solana mainnet and checks `confirmation.value.err` before showing success.
 - **On-chain reads.** The portfolio reads SPL token accounts for both the Token and Token-2022 programs, plus SOL and USDC balances, through a public RPC. No indexer, no account, no server-side key.
 - **No custom program.** After Hours is a comparison and execution layer over existing Solana tokens and Jupiter. That is deliberate: the interesting problem is the price gap, not another wrapper contract.
@@ -121,6 +121,7 @@ npm run lint
 | `COINGECKO_API_PLAN` | No | `demo` (default) or `pro` for an Analyst/Pro key. |
 | `NEXT_PUBLIC_SOLANA_RPC_URL` | No | Solana RPC. Defaults to `https://api.mainnet-beta.solana.com`. |
 | `SOLANA_RPC_URL` | No | Server-side RPC override (takes precedence over the public variable). |
+| `NEXT_PUBLIC_REOWN_PROJECT_ID` | No | Public Reown/WalletConnect project ID. Enables the QR/mobile wallet option; injected wallets work without it. |
 | `NEXT_PUBLIC_SITE_URL` | No | Canonical URL for metadata, sitemap and robots. Defaults to the live deployment. |
 
 No keys are committed. [`.env.example`](.env.example) contains empty placeholders only.
@@ -135,6 +136,8 @@ No keys are committed. [`.env.example`](.env.example) contains empty placeholder
 | ![How it works](docs/screenshots/how-it-works.png) | ![Mobile how it works](docs/screenshots/mobile-how-it-works.png) |
 
 ## Honest limits
+
+- The optional WalletConnect integration adds a larger transitive audit surface (see [SECURITY.md](SECURITY.md)); the injected-only build does not use it.
 
 - **Tokenized stocks are not shares.** They may not be redeemable for the underlying asset, may be restricted in some jurisdictions, and can trade at a premium or discount. Nothing in the app is investment advice.
 - **Quotes are indicative.** The quote is live at the moment you ask; the swap uses the quote returned at click time and the wallet's slippage setting. A quote can expire.
@@ -162,7 +165,7 @@ See [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for a 3-minute shot list and narration. T
 
 ## Data attribution
 
-Token prices, volumes, market caps and history by [CoinGecko](https://www.coingecko.com/en/api). Reference quotes by [Yahoo Finance](https://finance.yahoo.com). Routes and DEX depth by [Jupiter](https://jup.ag). Wallet balances via Solana RPC. Token contracts on [Solscan](https://solscan.io). Wallets: [Phantom](https://phantom.app), Solflare and Backpack.
+Token prices, volumes, market caps and history by [CoinGecko](https://www.coingecko.com/en/api). Reference quotes by [Yahoo Finance](https://finance.yahoo.com). Routes and DEX depth by [Jupiter](https://jup.ag). Wallet balances via Solana RPC. Token contracts on [Solscan](https://solscan.io). Wallets: [Phantom](https://phantom.app), Solflare, Backpack and WalletConnect (QR/mobile via Reown AppKit).
 
 ## License
 

@@ -32,6 +32,8 @@
     "llms": "node scripts/build-llms.mjs"
   },
   "dependencies": {
+    "@reown/appkit": "^2.0.0",
+    "@reown/appkit-adapter-solana": "^2.0.0",
     "@solana/web3.js": "^1.98.4",
     "buffer": "^6.0.3",
     "next": "16.5.1",
@@ -48,5 +50,11 @@
   },
   "engines": {
     "node": ">=20.9"
+  },
+  "overrides": {
+    "@x402/core": "2.34.0",
+    "@x402/evm": "2.34.0",
+    "@x402/extensions": "2.34.0",
+    "@x402/svm": "2.34.0"
   }
 }

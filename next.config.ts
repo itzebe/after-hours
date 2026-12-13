@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
+  transpilePackages: ["@reown/appkit", "@reown/appkit-adapter-solana"],
   poweredByHeader: false,
   async headers() {
     return [

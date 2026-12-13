@@ -2,13 +2,18 @@
 
 import { Buffer } from "buffer";
 import { Connection, VersionedTransaction } from "@solana/web3.js";
+import dynamic from "next/dynamic";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { CLIENT_RPC_URL } from "@/lib/rpc";
 
 if (typeof window !== "undefined" && !(window as unknown as { Buffer?: unknown }).Buffer) {
   (window as unknown as { Buffer: typeof Buffer }).Buffer = Buffer;
 }
 
-export type WalletName = "Phantom" | "Solflare" | "Backpack";
+const ReownBridge = dynamic(() => import("./ReownBridge").then((m) => m.ReownBridge), { ssr: false });
+const REOWN_ENABLED = Boolean(process.env.NEXT_PUBLIC_REOWN_PROJECT_ID);
+
+export type WalletName = "Phantom" | "Solflare" | "Backpack" | "WalletConnect";
 export type WalletStatus = "idle" | "connecting" | "connected" | "error";
 
 interface ProviderLike {
@@ -27,9 +32,16 @@ export interface WalletOption {
   installed: boolean;
 }
 
+export interface ExternalWallet {
+  address: string;
+  name: string;
+  sign: (tx: VersionedTransaction) => Promise<string>;
+  disconnect: () => Promise<void>;
+}
+
 interface WalletContextValue {
   address: string | null;
-  walletName: WalletName | null;
+  walletName: string | null;
   status: WalletStatus;
   error: string | null;
   wallets: WalletOption[];
@@ -37,17 +49,16 @@ interface WalletContextValue {
   disconnect: () => Promise<void>;
   signAndSendTransaction: (tx: VersionedTransaction) => Promise<string>;
   refreshWallets: () => void;
+  walletConnectEnabled: boolean;
+  openWalletConnect: () => void;
+  setExternalWallet: (wallet: ExternalWallet | null) => void;
+  setWalletConnectOpener: (opener: (() => void) | null) => void;
 }
 
 const WalletContext = createContext<WalletContextValue | null>(null);
 
-const RPC =
-  process.env.NEXT_PUBLIC_SOLANA_RPC_URL ||
-  process.env.NEXT_PUBLIC_HELIUS_RPC_URL ||
-  "https://api.mainnet-beta.solana.com";
-
 function getProvider(name: WalletName): ProviderLike | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || name === "WalletConnect") return null;
   const w = window as unknown as {
     phantom?: { solana?: ProviderLike };
     solflare?: ProviderLike;
@@ -72,9 +83,27 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<WalletStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const [wallets, setWallets] = useState<WalletOption[]>([]);
+  const [externalAddress, setExternalAddress] = useState<string | null>(null);
+  const [externalName, setExternalName] = useState<string | null>(null);
   const activeProvider = useRef<ProviderLike | null>(null);
+  const externalWallet = useRef<ExternalWallet | null>(null);
+  const walletConnectOpener = useRef<(() => void) | null>(null);
 
   const refreshWallets = useCallback(() => setWallets(detect()), []);
+
+  const setExternalWallet = useCallback((wallet: ExternalWallet | null) => {
+    externalWallet.current = wallet;
+    setExternalAddress(wallet?.address ?? null);
+    setExternalName(wallet?.name ?? null);
+  }, []);
+
+  const setWalletConnectOpener = useCallback((opener: (() => void) | null) => {
+    walletConnectOpener.current = opener;
+  }, []);
+
+  const openWalletConnect = useCallback(() => {
+    walletConnectOpener.current?.();
+  }, []);
 
   useEffect(() => {
     const initial = window.setTimeout(refreshWallets, 0);
@@ -105,6 +134,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const connect = useCallback(
     async (name: WalletName) => {
+      if (name === "WalletConnect") {
+        setError(null);
+        openWalletConnect();
+        return;
+      }
       setError(null);
       setStatus("connecting");
       const provider = getProvider(name);
@@ -139,10 +173,19 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         setError(e instanceof Error ? e.message : "Could not connect to the wallet.");
       }
     },
-    []
+    [openWalletConnect]
   );
 
   const disconnect = useCallback(async () => {
+    const external = externalWallet.current;
+    if (external) {
+      try {
+        await external.disconnect();
+      } catch {}
+    }
+    externalWallet.current = null;
+    setExternalAddress(null);
+    setExternalName(null);
     try {
       await activeProvider.current?.disconnect?.();
     } catch {}
@@ -150,6 +193,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     setAddress(null);
     setWalletName(null);
     setStatus("idle");
+    setError(null);
     try {
       window.localStorage.removeItem("ah.wallet");
     } catch {}
@@ -157,12 +201,18 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const signAndSendTransaction = useCallback(
     async (tx: VersionedTransaction) => {
-      const provider = activeProvider.current ?? (walletName ? getProvider(walletName) : null);
-      if (!provider) throw new Error("Wallet is not connected.");
-      const res = await provider.signAndSendTransaction(tx);
-      const signature = typeof res === "string" ? res : res.signature;
+      const external = externalWallet.current;
+      let signature: string | undefined;
+      if (external) {
+        signature = await external.sign(tx);
+      } else {
+        const provider = activeProvider.current ?? (walletName && walletName !== "WalletConnect" ? getProvider(walletName) : null);
+        if (!provider) throw new Error("Wallet is not connected.");
+        const res = await provider.signAndSendTransaction(tx);
+        signature = typeof res === "string" ? res : res.signature;
+      }
       if (!signature) throw new Error("The wallet did not return a transaction signature.");
-      const connection = new Connection(RPC, "confirmed");
+      const connection = new Connection(CLIENT_RPC_URL, "confirmed");
       const confirmation = await connection.confirmTransaction(signature, "confirmed");
       if (confirmation.value.err) throw new Error("The swap was rejected on-chain.");
       return signature;
@@ -170,12 +220,48 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     [walletName]
   );
 
+  const effectiveAddress = address ?? externalAddress;
+  const effectiveWalletName = walletName ?? externalName;
+  const effectiveStatus: WalletStatus = externalAddress ? "connected" : status;
+
   const value = useMemo<WalletContextValue>(
-    () => ({ address, walletName, status, error, wallets, connect, disconnect, signAndSendTransaction, refreshWallets }),
-    [address, walletName, status, error, wallets, connect, disconnect, signAndSendTransaction, refreshWallets]
+    () => ({
+      address: effectiveAddress,
+      walletName: effectiveWalletName,
+      status: effectiveStatus,
+      error,
+      wallets: REOWN_ENABLED ? [...wallets, { name: "WalletConnect" as const, installed: true }] : wallets,
+      connect,
+      disconnect,
+      signAndSendTransaction,
+      refreshWallets,
+      walletConnectEnabled: REOWN_ENABLED,
+      openWalletConnect,
+      setExternalWallet,
+      setWalletConnectOpener,
+    }),
+    [
+      effectiveAddress,
+      effectiveWalletName,
+      effectiveStatus,
+      error,
+      wallets,
+      connect,
+      disconnect,
+      signAndSendTransaction,
+      refreshWallets,
+      openWalletConnect,
+      setExternalWallet,
+      setWalletConnectOpener,
+    ]
   );
 
-  return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
+  return (
+    <WalletContext.Provider value={value}>
+      {REOWN_ENABLED ? <ReownBridge /> : null}
+      {children}
+    </WalletContext.Provider>
+  );
 }
 
 export function useWallet(): WalletContextValue {

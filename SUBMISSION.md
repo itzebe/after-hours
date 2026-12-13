@@ -13,7 +13,8 @@
 - [x] Standard repo: README, LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, CHANGELOG, CITATION, CI, issue/PR templates, dependabot, `llms.txt`, `llms-full.txt`, robots, sitemap, web manifest.
 - [x] 19 companies, 35 Solana venues, 16 display currencies.
 - [x] CoinGecko prices, 90-day charts and FX rates drive the product.
-- [x] Solana SPL tokens, Phantom/Solflare/Backpack, USDC, Jupiter quotes and swaps.
+- [x] Solana SPL tokens, Phantom/Solflare/Backpack plus WalletConnect QR/mobile, USDC, Jupiter quotes and swaps.
+- [x] WalletConnect QR/mobile wallets via Reown AppKit, alongside injected Phantom/Solflare/Backpack.
 - [x] README with setup, `.env.example`, “How CoinGecko API is used”, “How Solana is used”, screenshots and honest limits.
 - [x] 28/28 end-to-end smoke checks (`npm run smoke`).
 - [x] Production build passes (`npm run build`).
