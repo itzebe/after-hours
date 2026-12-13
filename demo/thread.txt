@@ -5,7 +5,9 @@ On Solana, Nvidia trades as three different tokens — at three different prices
 
 Same share. Different prices.
 
-I built After Hours to show you which one is actually the fairest before you sign.
+I built After Hours to find the fairest one.
+
+Built for the @coingecko_api × @superteam Long Tail hackathon.
 
 2-min demo 👇
 
@@ -85,18 +87,25 @@ How the data works:
 ---
 
 9/
+This is my entry for the @coingecko_api × @superteam Long Tail hackathon — the Consumer Apps track.
+
+The brief: something people actually use, not a ten-tab dashboard.
+
+That's the whole build. One clear answer before you sign.
+
+---
+
+10/
 Built with Next.js + TypeScript on Vercel.
 
 Live: after-hours-ten-zeta.vercel.app
 Code: github.com/itzebe/after-hours
 
-Built for the @coingecko_api × @superteam Long Tail hackathon.
-
 Try it. Tell me what's broken.
 
 ---
 
-10/
+11/
 Wall Street closes at 4pm.
 
 The tokens don't.
