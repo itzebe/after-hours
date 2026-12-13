@@ -4,7 +4,7 @@
 
 **Live demo:** https://after-hours-ten-zeta.vercel.app  
 **GitHub:** https://github.com/itzebe/after-hours  
-**Demo video:** [`demo/after-hours-demo.mp4`](demo/after-hours-demo.mp4) (2:06, voiceover + captions). Upload it to Loom/YouTube and paste that link here before submitting (see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)).
+**Demo video:** [`demo/after-hours-demo.mp4`](demo/after-hours-demo.mp4) (2:06, 7.5 MB, voiceover + captions) · [direct download](https://after-hours-ten-zeta.vercel.app/demo/after-hours-demo.mp4). Upload it to Loom/YouTube and paste that link here before submitting (see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)).
 
 [![CI](https://github.com/itzebe/after-hours/actions/workflows/ci.yml/badge.svg)](https://github.com/itzebe/after-hours/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
