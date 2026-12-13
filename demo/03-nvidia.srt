@@ -1,0 +1,7 @@
+{"type": "SentenceBoundary", "offset": 1000000, "duration": 15000000, "text": "This is Nvidia."}
+{"type": "SentenceBoundary", "offset": 15500000, "duration": 35875000, "text": "Three tokens, three prices, one real market."}
+{"type": "SentenceBoundary", "offset": 51375000, "duration": 51375000, "text": "The chart shows the token price against the last close; the gap is the premium."}
+{"type": "SentenceBoundary", "offset": 102750000, "duration": 20375000, "text": "xStocks has more depth."}
+{"type": "SentenceBoundary", "offset": 123125000, "duration": 20250000, "text": "Backpack is a little cheaper."}
+{"type": "SentenceBoundary", "offset": 143375000, "duration": 19125000, "text": "Ondo is a little higher."}
+{"type": "SentenceBoundary", "offset": 162500000, "duration": 30250000, "text": "Select a venue and the buy panel follows."}

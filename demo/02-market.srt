@@ -1,0 +1,5 @@
+{"type": "SentenceBoundary", "offset": 1000000, "duration": 16500000, "text": "Nineteen companies."}
+{"type": "SentenceBoundary", "offset": 17000000, "duration": 21000000, "text": "Thirty-five Solana venues."}
+{"type": "SentenceBoundary", "offset": 38000000, "duration": 43250000, "text": "Priced live from CoinGecko, and measured against the last US close."}
+{"type": "SentenceBoundary", "offset": 81250000, "duration": 48750000, "text": "Today, the same Meta exposure is cheaper on Backpack than on xStocks."}
+{"type": "SentenceBoundary", "offset": 130000000, "duration": 39625000, "text": "After Hours finds the fairest liquid version before you sign."}

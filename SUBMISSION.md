@@ -23,8 +23,8 @@
 
 ## What is left
 
-- [ ] Record the **3-minute demo video** using [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
-- [ ] Add the video link to the top of `README.md`.
+- [x] Recorded the **2:06 demo video** at [`demo/after-hours-demo.mp4`](demo/after-hours-demo.mp4) (voiceover + captions).
+- [x] Added the repo video link to the top of `README.md`.
 - [ ] Submit on Superteam Earn before **2026-12-15 23:59:59 UTC**.
 - [ ] Optional: add the CoinGecko Analyst key to Vercel for higher rate limits.
 
@@ -60,7 +60,7 @@ Use these fields:
 - **Track:** Long Tail: Consumer Apps with Coingecko Data
 - **Live app:** https://after-hours-ten-zeta.vercel.app
 - **GitHub:** `https://github.com/itzebe/after-hours`
-- **Demo video:** the Loom/YouTube link
+- **Demo video:** [`demo/after-hours-demo.mp4`](demo/after-hours-demo.mp4) (upload to Loom/YouTube for the Superteam link).
 - **Description:** “After Hours compares every tokenized version of a stock across 35 Solana venues, shows the real premium against the last US close, and lets anyone buy the fairest liquid one with USDC. 19 companies, 16 currencies, live CoinGecko data, Jupiter execution, self-custody.”
 
 The submission is one project in one track (Consumer). Do not enter the same project in another track.
@@ -99,7 +99,7 @@ npm run smoke          # with the server running
 git status             # no .env.local, no node_modules, no .next
 ```
 
-- [ ] README video link replaced (no “add the link here” text).
+- [x] README video link added (repo MP4; Loom/YouTube link still to paste).
 - [ ] Live URL loads on desktop and mobile.
 - [x] GitHub repo is public.
 - [ ] Screenshots render in the README.

@@ -1,0 +1,4 @@
+{"type": "SentenceBoundary", "offset": 1000000, "duration": 25625000, "text": "Wall Street closes at 4pm."}
+{"type": "SentenceBoundary", "offset": 26125000, "duration": 76500000, "text": "But the same stock now trades 24/7 on Solana \u2014 as an xStock, a Backpack Security, or an Ondo token."}
+{"type": "SentenceBoundary", "offset": 102625000, "duration": 41125000, "text": "They all track the same share, and they do not trade at the same price."}
+{"type": "SentenceBoundary", "offset": 143750000, "duration": 16875000, "text": "This is After Hours."}

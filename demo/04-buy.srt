@@ -1,0 +1,6 @@
+{"type": "SentenceBoundary", "offset": 1000000, "duration": 21375000, "text": "Fifty dollars of USDC."}
+{"type": "SentenceBoundary", "offset": 21875000, "duration": 47625000, "text": "Jupiter returns a live route, the effective price, and the price impact."}
+{"type": "SentenceBoundary", "offset": 69500000, "duration": 15250000, "text": "The wallet signs."}
+{"type": "SentenceBoundary", "offset": 84750000, "duration": 26375000, "text": "After Hours never holds the funds."}
+{"type": "SentenceBoundary", "offset": 111125000, "duration": 35250000, "text": "The token lands in your wallet, and you can sell it the same way."}
+{"type": "SentenceBoundary", "offset": 146375000, "duration": 34375000, "text": "For mobile wallets, WalletConnect is built in."}

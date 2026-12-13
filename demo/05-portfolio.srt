@@ -1,0 +1,3 @@
+{"type": "SentenceBoundary", "offset": 1000000, "duration": 106375000, "text": "Connect a wallet and the portfolio values every tokenized stock you hold in your display currency, shows its premium, and tells you which issuer and contract you actually hold."}
+{"type": "SentenceBoundary", "offset": 106875000, "duration": 11250000, "text": "Read-only."}
+{"type": "SentenceBoundary", "offset": 118125000, "duration": 15750000, "text": "No seed phrase."}

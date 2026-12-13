@@ -1,0 +1,5 @@
+{"type": "SentenceBoundary", "offset": 1000000, "duration": 47125000, "text": "CoinGecko supplies the prices, the history, and the currency rates."}
+{"type": "SentenceBoundary", "offset": 47625000, "duration": 38750000, "text": "Solana supplies the tokens, the wallet, and the settlement."}
+{"type": "SentenceBoundary", "offset": 86375000, "duration": 46375000, "text": "After Hours is the comparison layer that turns that into one clear answer."}
+{"type": "SentenceBoundary", "offset": 132750000, "duration": 16750000, "text": "Wall Street closes."}
+{"type": "SentenceBoundary", "offset": 149500000, "duration": 11000000, "text": "You don't."}
