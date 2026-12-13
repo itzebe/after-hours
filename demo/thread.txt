@@ -1,0 +1,106 @@
+1/
+It's 2am. You want Nvidia. Your broker is closed.
+
+On Solana, Nvidia trades as three different tokens — at three different prices.
+
+Same share. Different prices.
+
+I built After Hours to show you which one is actually the fairest before you sign.
+
+2-min demo 👇
+
+---
+
+2/
+Tokenized stocks are fragmented.
+
+Nvidia on xStocks, Backpack and Ondo. Meta on several venues. Each token has its own price, depth and issuer.
+
+None of them is "the" price.
+
+That gap is the whole problem.
+
+---
+
+3/
+After Hours compares 19 companies across 35 Solana venues.
+
+Live prices from @coingecko_api, measured against the last US close.
+
+The premium is the gap. The depth tells you if you can actually trade it.
+
+One screen. One answer.
+
+---
+
+4/
+Every row answers one question:
+
+Which version is the fairest liquid one?
+
+Real price. Best token. Premium. DEX depth. 24h volume.
+
+No ten-tab dashboard. No jargon. Just the number that matters.
+
+---
+
+5/
+Open Nvidia and you see the whole market:
+
+three tokens, three prices, one chart, one premium.
+
+Switch currency. Compare venues. The buy panel follows the venue you pick.
+
+This is the part I use most.
+
+---
+
+6/
+Buying is one flow:
+
+enter USDC → Jupiter returns a live route and price impact → your wallet signs.
+
+After Hours never holds your funds or keys.
+
+Thin venues say "No routes found" instead of pretending.
+
+---
+
+7/
+Connect a wallet and the portfolio values every tokenized stock you hold, in your display currency, with the issuer and contract.
+
+Read-only. No seed phrase. No account.
+
+It finally feels like a portfolio, not a pile of tokens.
+
+---
+
+8/
+How the data works:
+
+• @coingecko_api: /simple/price, /coins/{id}/market_chart, /exchange_rates
+• @solana: Jupiter quotes and swaps, USDC, wallet signing, QuickNode RPC
+• Premium = (token price − last US close) / last US close
+
+---
+
+9/
+Built with Next.js + TypeScript on Vercel.
+
+Live: after-hours-ten-zeta.vercel.app
+Code: github.com/itzebe/after-hours
+
+Built for the @coingecko_api × @superteam Long Tail hackathon.
+
+Try it. Tell me what's broken.
+
+---
+
+10/
+Wall Street closes at 4pm.
+
+The tokens don't.
+
+If you've ever wanted to buy Apple at 2am, or check whether the token you hold is the fair version — this is for you.
+
+Wall Street closes. You don't.
