@@ -36,7 +36,7 @@
     "@reown/appkit-adapter-solana": "^2.0.0",
     "@solana/web3.js": "^1.98.4",
     "buffer": "^6.0.3",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
